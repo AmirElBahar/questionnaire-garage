@@ -1,0 +1,246 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body><title>Questionnaire garage</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  :root { --fond: #fff; --texte: #1a1a1a; --trait: #999; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fond: #161616; --texte: #eee; --trait: #666; color-scheme: dark } }
+  :root[data-theme="dark"] { --fond: #161616; --texte: #eee; --trait: #666; color-scheme: dark }
+  body { font: 18px/1.5 system-ui, sans-serif; max-width: 40em; margin: auto; padding-block: 16px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); background: var(--fond); color: var(--texte); }
+  label { display: block; padding: 8px 0; }
+  input[type=checkbox] { width: 22px; height: 22px; margin-right: 10px; vertical-align: middle; }
+  input[type=text] { font: inherit; padding: 8px; box-sizing: border-box; width: 6em; }
+  input.long { width: 100%; }
+  table { border-collapse: collapse; }
+  td { border: 1px solid var(--trait); padding: 6px; vertical-align: top; }
+  button, textarea { font: inherit; width: 100%; padding: 14px; box-sizing: border-box; }
+  textarea { height: 12em; margin-top: 12px; }
+</style>
+<div id="q"></div>
+<button id="envoyer">Envoyer mes réponses</button>
+<p id="aide" hidden>Tes réponses sont ci-dessous. Touche « Copier », puis colle le texte dans un message à Amir.</p>
+<button id="copier" hidden>Copier</button>
+<textarea id="sortie" hidden readonly></textarea>
+<script type="text/plain" id="src">
+# Questionnaire de cadrage — site internet et automatisation du garage
+
+**À quoi ça sert :** savoir exactement ce que tu veux (goûts, fonctions, façon de travailler) pour construire le site une seule fois, bien, et automatiser un maximum de paperasse derrière.
+
+**Comment le remplir :**
+- 69 questions, à l'oral avec Amir ou seul. Presque tout se coche.
+- Les 34 questions marquées ★ sont à faire en premier. Le reste peut attendre.
+- « Je ne sais pas » est une réponse valable. On tranchera ensemble.
+- Aucune réponse n'engage à payer quoi que ce soit : on trie ensuite ce qui se fait tout de suite et ce qui attend.
+
+---
+
+## Bloc 1 — Toi et le garage
+
+1. ★ Nom du garage (ou idées de nom) : ……………………………………
+2. ★ Adresse / ville, et date d'ouverture visée : ……………………………………
+3. ★ Tu démarres : ☐ seul ☐ avec un associé ☐ avec un ou des salariés (combien : …)
+4. Statut de la société : ☐ déjà créée (forme : ……) ☐ en cours ☐ pas encore
+5. Le local : ☐ parc d'exposition extérieur ☐ showroom couvert ☐ atelier déjà équipé ☐ bureau seulement
+6. ★ En une phrase, pourquoi un client viendrait chez toi plutôt qu'ailleurs ?
+   ……………………………………………………………………………
+7. Ton parcours (années de métier, spécialités, diplômes, marques travaillées) — ça servira pour la page « Qui sommes-nous » :
+   ……………………………………………………………………………
+
+7 bis. ★ Dans le ou les garages où tu as travaillé avant, qu'est-ce que tu n'aimais pas ? (organisation, paperasse, outils, relation avec les clients, façon de vendre, site internet, etc.)
+   ……………………………………………………………………………
+   ……………………………………………………………………………
+
+7 ter. ★ Qu'est-ce que tu aurais aimé y trouver et qui manquait ? Si tu avais été le patron, qu'aurais-tu changé en premier ?
+   ……………………………………………………………………………
+   ……………………………………………………………………………
+
+## Bloc 2 — L'activité vente (phase 1)
+
+8. ★ Tu fais : ☐ achat-revente de véhicules d'occasion ☐ dépôt-vente ☐ vente sur commande (je cherche pour le client) ☐ import ☐ véhicules neufs / mandataire
+9. ★ Type de véhicules : ☐ citadines ☐ familiales / SUV ☐ utilitaires ☐ premium / sportives ☐ sans permis ☐ deux-roues ☐ collection ☐ électriques / hybrides
+10. ★ Fourchette de prix habituelle : de ……… € à ……… €
+11. ★ Combien de véhicules en stock en même temps : ☐ moins de 10 ☐ 10 à 30 ☐ 30 à 60 ☐ plus
+12. Combien de ventes par mois espérées la première année : ………
+13. Où achètes-tu tes véhicules : ☐ particuliers ☐ enchères ☐ loueurs / flottes ☐ marchands ☐ étranger ☐ reprises clients
+14. ★ Tu proposes : ☐ reprise de l'ancien véhicule ☐ financement / crédit ☐ LOA / LLD ☐ garantie (durée : ……) ☐ extension de garantie ☐ livraison à domicile ☐ carte grise faite par toi
+15. Tes clients sont : ☐ des particuliers ☐ des professionnels ☐ les deux ☐ d'autres marchands
+16. Zone de clientèle : ☐ ma ville ☐ le département ☐ la région ☐ toute la France ☐ export
+
+## Bloc 3 — La carrosserie (phase 2, ton cœur de métier)
+
+17. ★ Dans combien de temps veux-tu lancer la carrosserie : ☐ moins de 6 mois ☐ 6 à 12 mois ☐ 1 à 2 ans ☐ je ne sais pas
+18. ★ Prestations prévues : ☐ carrosserie / tôlerie ☐ peinture ☐ débosselage sans peinture ☐ pare-brise / vitrage ☐ rénovation optiques ☐ jantes ☐ covering / detailing ☐ restauration de véhicules anciens ☐ remise en état des véhicules que je vends
+19. Autres services envisagés un jour : ☐ mécanique / entretien ☐ pneus ☐ préparation au contrôle technique ☐ nettoyage ☐ aucun
+20. ★ Travailleras-tu avec les assurances (sinistres, experts, agréments) : ☐ oui, c'est l'objectif ☐ un peu ☐ non, clients directs seulement ☐ je ne sais pas
+21. Véhicule de prêt pendant les réparations : ☐ oui ☐ non ☐ plus tard
+22. Le site doit-il déjà annoncer la carrosserie (« bientôt ») ou n'en parler qu'à l'ouverture de l'atelier ? ☐ l'annoncer ☐ attendre
+
+## Bloc 4 — Ce que le site doit faire
+
+23. ★ Classe ces objectifs de 1 (le plus important) à 5 :
+    - … Recevoir des appels et des messages de clients intéressés
+    - … Montrer le stock de véhicules à jour
+    - … Inspirer confiance (sérieux, avis, garantie)
+    - … Être trouvé sur Google dans ma zone
+    - … Gagner du temps (moins de téléphone, moins de paperasse)
+24. ★ Coche ce que tu veux sur le site. Mets deux croix sur ce qui est indispensable dès l'ouverture.
+    - ☐ Catalogue des véhicules avec photos, prix, kilométrage, filtres de recherche
+    - ☐ Fiche détaillée par véhicule (équipements, historique, contrôle technique)
+    - ☐ Bouton « Appeler » et bouton WhatsApp sur chaque véhicule
+    - ☐ Formulaire « Je suis intéressé par ce véhicule »
+    - ☐ Prise de rendez-vous en ligne (essai, visite, dépôt du véhicule)
+    - ☐ Estimation de reprise en ligne (le client décrit sa voiture, tu réponds)
+    - ☐ « Je cherche un véhicule » (le client décrit ce qu'il veut, tu le préviens quand tu l'as)
+    - ☐ Alerte automatique au client quand un véhicule correspondant arrive
+    - ☐ Simulateur de mensualités de crédit
+    - ☐ Réservation d'un véhicule avec acompte en ligne
+    - ☐ Demande de devis carrosserie avec envoi de photos du dégât
+    - ☐ Suivi de réparation (le client voit où en est sa voiture)
+    - ☐ Photos avant / après des réparations
+    - ☐ Avis clients affichés
+    - ☐ Page « Qui sommes-nous » avec ta photo
+    - ☐ Véhicules déjà vendus (preuve d'activité)
+    - ☐ Conseils / actualités (articles)
+    - ☐ Plusieurs langues (lesquelles : ……)
+25. Y a-t-il quelque chose que tu as vu sur un autre site et que tu veux absolument ? ……………………………………
+26. Y a-t-il quelque chose que tu ne veux surtout pas (prix cachés, pop-ups, robot de discussion, etc.) ? ……………………………………
+
+## Bloc 5 — Tes goûts
+
+27. ★ Donne 2 ou 3 sites que tu aimes (garage ou non), et ce qui te plaît dedans :
+    - ……………………………… — parce que ………………
+    - ……………………………… — parce que ………………
+    - ……………………………… — parce que ………………
+28. ★ Un site que tu trouves raté, et pourquoi : ……………………………………
+29. ★ L'ambiance voulue (2 choix maximum) : ☐ haut de gamme / élégant ☐ sportif / dynamique ☐ simple et honnête ☐ familial / proche des gens ☐ technique / atelier de pro ☐ moderne / high-tech
+30. Fond du site : ☐ sombre (noir, anthracite) ☐ clair (blanc) ☐ pas d'avis
+31. Couleurs que tu aimes : ………………… Couleurs interdites : …………………
+32. Logo : ☐ j'en ai un ☐ j'ai une idée ☐ tout est à faire
+33. Comment veux-tu qu'on parle au client : ☐ « vous » ☐ « tu » — ton : ☐ sérieux ☐ chaleureux ☐ direct, sans blabla
+34. Te montrer en photo ou en vidéo sur le site : ☐ oui, volontiers ☐ en photo seulement ☐ non
+
+## Bloc 6 — Photos, textes, annonces
+
+35. ★ Qui prendra les photos des véhicules : ☐ moi, au téléphone ☐ moi, avec un appareil ☐ un photographe ☐ je ne sais pas
+36. ★ Qui mettra les véhicules en ligne : ☐ moi ☐ quelqu'un de l'équipe ☐ je veux que ce soit le plus automatique possible
+37. ★ Combien de temps par véhicule es-tu prêt à y passer : ☐ 2 minutes ☐ 10 minutes ☐ peu importe
+38. ★ Où publies-tu (ou publieras-tu) tes annonces : ☐ Leboncoin ☐ La Centrale ☐ AutoScout24 ☐ ParuVendu ☐ Facebook Marketplace ☐ autre : ……
+39. Veux-tu saisir le véhicule une seule fois et qu'il parte tout seul sur le site et sur toutes ces plateformes ? ☐ oui ☐ pas nécessaire
+40. Veux-tu que la description de l'annonce soit rédigée automatiquement à partir de la plaque et de quelques photos, pour que tu n'aies qu'à relire ? ☐ oui ☐ non, je préfère écrire
+41. Réseaux sociaux : ☐ Facebook ☐ Instagram ☐ TikTok ☐ YouTube ☐ aucun — et veux-tu que chaque nouveau véhicule y soit publié automatiquement ? ☐ oui ☐ non
+42. Fiche Google (Google Maps, avis) : ☐ déjà créée ☐ à créer
+
+## Bloc 7 — La paperasse que tu veux voir disparaître
+
+43. ★ Classe de 1 (la pire) à 8 les tâches que tu détestes le plus :
+    - … Faire les devis
+    - … Faire les factures et relancer les impayés
+    - … Les papiers de vente (certificat de cession, bon de commande, carte grise, déclarations)
+    - … Tenir le registre des véhicules achetés et vendus (livre de police)
+    - … Répondre aux mêmes questions au téléphone et par message
+    - … Gérer les rendez-vous et les rappels
+    - … Préparer les pièces pour le comptable
+    - … Rédiger et publier les annonces
+    - Autre tâche pénible : ……………………………………
+44. ★ Pour chaque automatisation, coche ton avis :
+
+| Automatisation | Je veux | Plus tard | Non |
+|---|---|---|---|
+| Devis et facture générés en deux clics à partir de la fiche du véhicule ou du client | ☐ | ☐ | ☐ |
+| Papiers de vente pré-remplis, signature du client sur téléphone ou tablette | ☐ | ☐ | ☐ |
+| Registre achats / ventes tenu automatiquement | ☐ | ☐ | ☐ |
+| Réponse automatique immédiate aux demandes (« bien reçu, je vous rappelle avant telle heure ») | ☐ | ☐ | ☐ |
+| Assistant qui répond aux questions simples à ta place (disponibilité, prix, horaires), jour et nuit | ☐ | ☐ | ☐ |
+| Rappel automatique du rendez-vous au client par SMS | ☐ | ☐ | ☐ |
+| Relance automatique d'un client intéressé qui n'a pas donné suite | ☐ | ☐ | ☐ |
+| Demande d'avis Google envoyée toute seule après chaque vente ou réparation | ☐ | ☐ | ☐ |
+| Message au client à chaque étape de la réparation (reçue, en peinture, prête) | ☐ | ☐ | ☐ |
+| Relance des anciens clients (contrôle technique, fin de garantie, anniversaire d'achat) | ☐ | ☐ | ☐ |
+| Factures et justificatifs envoyés tout seuls au comptable | ☐ | ☐ | ☐ |
+| Un résumé chaque matin : demandes reçues, rendez-vous, véhicules qui ne se vendent pas | ☐ | ☐ | ☐ |
+| Alerte quand un véhicule reste en stock trop longtemps ou est mal placé en prix | ☐ | ☐ | ☐ |
+| Calcul automatique de la marge par véhicule (achat, frais, remise en état, vente) | ☐ | ☐ | ☐ |
+
+45. ★ Jusqu'où acceptes-tu que la machine agisse seule ? ☐ elle prépare, je valide toujours ☐ elle envoie seule les messages simples, je valide le reste ☐ elle fait tout ce qu'elle peut, je contrôle après
+46. Y a-t-il des choses que tu veux toujours faire toi-même (négociation du prix, premier appel, etc.) ? ……………………………………
+
+## Bloc 8 — Tes outils et tes habitudes
+
+47. ★ Tu travailles surtout sur : ☐ téléphone ☐ tablette ☐ ordinateur — Téléphone : ☐ iPhone ☐ Android
+48. ★ Ton aisance avec l'informatique : ☐ à l'aise ☐ moyen ☐ le moins possible
+49. ★ Comment préfères-tu qu'un client te contacte : ☐ appel ☐ SMS ☐ WhatsApp ☐ e-mail ☐ formulaire — et quand es-tu joignable ? ……………
+50. Comment veux-tu être prévenu d'une nouvelle demande : ☐ notification sur le téléphone ☐ SMS ☐ WhatsApp ☐ e-mail
+51. Outils que tu utilises déjà ou que tu as prévus (logiciel de garage, de facturation, tableur, agenda, carnet papier) : ……………………………………
+52. Comptable : ☐ j'en ai un (il utilise : ……) ☐ pas encore ☐ je fais seul
+53. Encaissement : ☐ virement ☐ carte bancaire sur place ☐ paiement en ligne ☐ chèque de banque ☐ espèces
+54. Habilitation pour faire les cartes grises toi-même (SIV) : ☐ oui ☐ en cours ☐ non, je passe par un prestataire ☐ je ne sais pas
+55. Nom de domaine et adresse e-mail professionnelle : ☐ déjà pris (lequel : ……) ☐ à faire
+56. Qui d'autre que toi devra accéder à l'outil (associé, vendeur, secrétaire, comptable) ? ……………………………………
+
+## Bloc 9 — Budget, délais, décisions
+
+57. ★ Date à laquelle le site doit être en ligne : ………………… — est-elle liée à un événement (ouverture, inauguration) ? ……………
+58. ★ Budget de création envisagé : ☐ moins de 1 000 € ☐ 1 000 à 3 000 € ☐ 3 000 à 8 000 € ☐ plus ☐ je ne sais pas, dis-moi ce qui est raisonnable
+59. ★ Budget mensuel acceptable pour les abonnements (hébergement, outils, diffusion d'annonces) : ☐ moins de 50 € ☐ 50 à 150 € ☐ 150 à 400 € ☐ plus
+60. Budget publicité (Google, Facebook) : ☐ aucun au départ ☐ ……… € par mois
+61. ★ Si on ne pouvait livrer que trois choses pour l'ouverture, lesquelles ? 1) ……………… 2) ……………… 3) ………………
+62. Qui décide et valide : ☐ moi seul ☐ avec : ……………
+63. Combien de temps peux-tu nous accorder par semaine pendant la construction (relectures, photos, réponses) : ☐ 30 minutes ☐ 1 heure ☐ plus
+64. ★ Dans un an, à quoi verras-tu que le site est une réussite ? (nombre de demandes par semaine, ventes venues du site, temps gagné, etc.)
+    ……………………………………………………………………………
+
+## Bloc 10 — Et après
+
+65. Dans 3 ans, tu te vois : ☐ seul, garage à taille humaine ☐ une équipe de 3 à 5 ☐ plusieurs sites ☐ spécialiste reconnu d'un créneau (lequel : ……)
+66. Pistes possibles plus tard : ☐ espace client (factures, historique du véhicule) ☐ vente 100 % en ligne avec livraison ☐ location ☐ vente de pièces ☐ partenariats assurances / flottes d'entreprise ☐ application mobile
+67. Une dernière chose qu'on n'a pas demandée et qui compte pour toi : ……………………………………
+
+---
+
+</script>
+<script>
+const src = document.getElementById('src').textContent.trim();
+let html = '', table = false;
+for (const ligne of src.split(/\r?\n/)) {
+  const t = ligne.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  const rang = t.startsWith('|');
+  if (rang !== table) { html += rang ? '<table>' : '</table>'; table = rang; }
+  if (rang) { if (!t.startsWith('|-')) html += '<tr><td>' + t.slice(1, -1).split('|').join('</td><td>') + '</td></tr>'; }
+  else if (t.startsWith('## ')) html += '<h2>' + t.slice(3) + '</h2>';
+  else if (t.startsWith('# ')) html += '<h1>' + t.slice(2) + '</h1>';
+  else if (t === '---') html += '<hr>';
+  else if (t.trim()) html += '<p>' + t + '</p>';
+}
+const q = document.getElementById('q');
+q.innerHTML = html
+  .replace(/☐([^☐…<]*)/g, '<label><input type="checkbox">$1</label>')
+  .replace(/…+/g, m => '<input type="text"' + (m.length > 5 ? ' class="long"' : '') + '>');
+const champs = [...q.querySelectorAll('input')];
+const valeur = c => c.type === 'checkbox' ? c.checked : c.value;
+try {
+  JSON.parse(localStorage.getItem('reponses') || '[]').forEach((v, i) => {
+    if (champs[i]) champs[i][champs[i].type === 'checkbox' ? 'checked' : 'value'] = v;
+  });
+} catch (e) {}
+q.addEventListener('input', () => {
+  try { localStorage.setItem('reponses', JSON.stringify(champs.map(valeur))); } catch (e) {}
+});
+document.getElementById('envoyer').onclick = () => {
+  let i = 0;
+  const texte = src.replace(/☐|…+/g, m => {
+    const v = valeur(champs[i++]);
+    return v === true ? '☑' : v || m;
+  });
+  const sortie = document.getElementById('sortie');
+  sortie.value = texte;
+  sortie.hidden = document.getElementById('aide').hidden = document.getElementById('copier').hidden = false;
+  sortie.select();
+};
+document.getElementById('copier').onclick = () => {
+  const sortie = document.getElementById('sortie');
+  try {
+    navigator.clipboard.writeText(sortie.value)
+      .then(() => { document.getElementById('copier').textContent = 'Copié'; })
+      .catch(() => sortie.select());
+  } catch (e) { sortie.select(); }
+};
+</script>
+</body></html>
