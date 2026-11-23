@@ -1,0 +1,97 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body><title>Questionnaire garage, suite</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  :root { --fond: #fff; --texte: #1a1a1a; --trait: #999; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fond: #161616; --texte: #eee; --trait: #666; color-scheme: dark } }
+  :root[data-theme="dark"] { --fond: #161616; --texte: #eee; --trait: #666; color-scheme: dark }
+  body { font: 18px/1.5 system-ui, sans-serif; max-width: 40em; margin: auto; padding-block: 16px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); background: var(--fond); color: var(--texte); }
+  label { display: block; padding: 8px 0; }
+  input[type=checkbox] { width: 22px; height: 22px; margin-right: 10px; vertical-align: middle; }
+  input[type=text] { font: inherit; padding: 8px; box-sizing: border-box; width: 6em; }
+  input.long { width: 100%; }
+  table { border-collapse: collapse; }
+  td { border: 1px solid var(--trait); padding: 6px; vertical-align: top; }
+  button, textarea { font: inherit; width: 100%; padding: 14px; box-sizing: border-box; }
+  textarea { height: 12em; margin-top: 12px; }
+</style>
+<div id="q"></div>
+<button id="envoyer">Envoyer mes réponses</button>
+<p id="aide" hidden>Tes réponses sont ci-dessous. Touche « Copier », puis colle le texte dans un message à Amir.</p>
+<button id="copier" hidden>Copier</button>
+<textarea id="sortie" hidden readonly></textarea>
+<script type="text/plain" id="src">
+# Questionnaire garage — les dernières questions
+
+Merci pour tes réponses, elles nous aident beaucoup. Il nous manque 17 petites choses pour bien construire ton site. Même deux mots suffisent. « Je ne sais pas » est une bonne réponse.
+
+---
+
+1. Dans un an, à quoi tu verras que le site marche ? Donne un chiffre (par exemple « 10 demandes par semaine », « 3 ventes par mois venues du site », « 5 heures de paperasse en moins par semaine ») : ……………………………………
+2. Si on ne pouvait te livrer que 3 choses pour l'ouverture le 1er janvier, lesquelles ? 1) ……………… 2) ……………… 3) ………………
+3. Tu as coché « je valide toujours » avant que la machine agisse. Mais certains messages partent tout seuls, même la nuit (« bien reçu, je te rappelle demain », rappel de rendez-vous, demande d'avis Google). Pour ces messages simples : ☐ d'accord, ils partent sans moi ☐ non, je valide tout, même si le client attend
+4. Tes véhicules doivent-ils apparaître sur le site, avec photos, prix, kilométrage et une page par véhicule ? (Tu ne l'avais pas coché, mais tu veux un bouton « Appeler » sur chaque véhicule et que l'annonce parte toute seule sur le site.) ☐ oui ☐ non
+5. Tes véhicules coûtent en général : de ……… € à ……… €
+6. Combien tu acceptes de payer par mois pour les abonnements (hébergement, outils, diffusion des annonces) : ☐ moins de 50 € ☐ 50 à 150 € ☐ 150 à 400 € ☐ plus
+7. Un budget pub au départ (Google, Facebook) : ☐ aucun ☐ ……… € par mois
+8. En une phrase : pourquoi un client viendrait chez toi plutôt qu'ailleurs ? ……………………………………
+9. Sur le site, on parle au client avec : ☐ « vous » ☐ « tu » — et le ton : ☐ sérieux ☐ chaleureux ☐ direct, sans blabla
+10. 2 ou 3 sites que tu aimes (garage ou pas) et ce qui te plaît dedans : ……………………………………
+   Et un site que tu trouves raté, et pourquoi : ……………………………………
+11. Couleurs que tu aimes : ………………… Couleurs interdites : …………………
+12. Tu as dit « pas de photo de toi », mais tu as coché « Qui sommes-nous avec ta photo ». On met ta photo ? ☐ oui ☐ non
+13. La garantie de 12 mois que tu as notée : ☐ sur tous mes véhicules ☐ sur certains seulement — elle est donnée par : ☐ moi ☐ un organisme de garantie
+14. Les cartes grises : ☐ je les fais moi-même (habilitation SIV) ☐ par un prestataire ☐ je ne sais pas encore
+15. Tu as noté « bureau seulement ». Où seront garés les véhicules à vendre, et où se feront les essais et les visites ? ……………………………………
+16. Quels jours et à quelles heures tu es joignable par les clients ? ……………………………………
+17. Ton comptable utilise quel logiciel ? ……………………………………
+   Et « Alpha 2a », tu t'en sers pour : ☐ devis ☐ factures ☐ stock ☐ autre : ………………
+
+Et si tu veux ajouter quelque chose (ce que tu veux absolument sur le site, ce que tu ne veux surtout pas, ou autre chose qui compte pour toi) : ……………………………………
+</script>
+<script>
+const src = document.getElementById('src').textContent.trim();
+let html = '', table = false;
+for (const ligne of src.split(/\r?\n/)) {
+  const t = ligne.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  const rang = t.startsWith('|');
+  if (rang !== table) { html += rang ? '<table>' : '</table>'; table = rang; }
+  if (rang) { if (!t.startsWith('|-')) html += '<tr><td>' + t.slice(1, -1).split('|').join('</td><td>') + '</td></tr>'; }
+  else if (t.startsWith('## ')) html += '<h2>' + t.slice(3) + '</h2>';
+  else if (t.startsWith('# ')) html += '<h1>' + t.slice(2) + '</h1>';
+  else if (t === '---') html += '<hr>';
+  else if (t.trim()) html += '<p>' + t + '</p>';
+}
+const q = document.getElementById('q');
+q.innerHTML = html
+  .replace(/☐([^☐…<]*)/g, '<label><input type="checkbox">$1</label>')
+  .replace(/…+/g, m => '<input type="text"' + (m.length > 5 ? ' class="long"' : '') + '>');
+const champs = [...q.querySelectorAll('input')];
+const valeur = c => c.type === 'checkbox' ? c.checked : c.value;
+try {
+  JSON.parse(localStorage.getItem('reponses-complement') || '[]').forEach((v, i) => {
+    if (champs[i]) champs[i][champs[i].type === 'checkbox' ? 'checked' : 'value'] = v;
+  });
+} catch (e) {}
+q.addEventListener('input', () => {
+  try { localStorage.setItem('reponses-complement', JSON.stringify(champs.map(valeur))); } catch (e) {}
+});
+document.getElementById('envoyer').onclick = () => {
+  let i = 0;
+  const texte = src.replace(/☐|…+/g, m => {
+    const v = valeur(champs[i++]);
+    return v === true ? '☑' : v || m;
+  });
+  const sortie = document.getElementById('sortie');
+  sortie.value = texte;
+  sortie.hidden = document.getElementById('aide').hidden = document.getElementById('copier').hidden = false;
+  sortie.select();
+};
+document.getElementById('copier').onclick = () => {
+  const sortie = document.getElementById('sortie');
+  try {
+    navigator.clipboard.writeText(sortie.value)
+      .then(() => { document.getElementById('copier').textContent = 'Copié'; })
+      .catch(() => sortie.select());
+  } catch (e) { sortie.select(); }
+};
+</script>
